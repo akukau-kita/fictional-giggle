@@ -1,0 +1,102 @@
+{
+  "case_id": "CASE-20261209220107-OM-002",
+  "entity_id": "C-ECOM-002",
+  "classification": "HIGH",
+  "score": 0.9500000000000001,
+  "generated_at": "2026-12-09T22:01:07.725648+00:00",
+  "suspected_typology": "suspicious_fund_flow",
+  "rule_ids": [
+    "AML-002",
+    "AML-003",
+    "AML-006",
+    "AML-007",
+    "AML-010",
+    "AML-011"
+  ],
+  "explanation": {
+    "rule_hits": [
+      {
+        "rule_id": "AML-003",
+        "weight": 0.15,
+        "evidence": {
+          "owner_id": "OWNER-9",
+          "shared_with_suspected": true
+        }
+      },
+      {
+        "rule_id": "AML-006",
+        "weight": 0.1,
+        "evidence": {
+          "missing_fields": [
+            "transaction_reference"
+          ]
+        }
+      },
+      {
+        "rule_id": "AML-011",
+        "weight": 0.1,
+        "evidence": {
+          "intermediary": "PSP-AGGREGATOR-01",
+          "round_settlement": true,
+          "reference": ""
+        }
+      },
+      {
+        "rule_id": "AML-002",
+        "weight": 0.2,
+        "evidence": {
+          "declared_business": "groceries",
+          "payment_purpose": "invoice"
+        }
+      },
+      {
+        "rule_id": "AML-007",
+        "weight": 0.2,
+        "evidence": {
+          "account_id": "C-GAMB-001",
+          "fan_in": 5,
+          "fan_out": 2,
+          "avg_hold_hours": 4.0,
+          "txn_count_24h": 28,
+          "round_amount_ratio": 0.571,
+          "mule_score": 0.75
+        }
+      },
+      {
+        "rule_id": "AML-010",
+        "weight": 0.2,
+        "evidence": {
+          "path": [
+            "EWALLET-STRUCT-01",
+            "C-GAMB-001",
+            "EWALLET-SHELL-01"
+          ],
+          "amount": 2900.0,
+          "duration_hours": 0.0,
+          "hops": 2
+        }
+      }
+    ],
+    "combinations": [],
+    "summary": "Score 0.95 from 29 finding(s) (0 combination(s)).",
+    "disclaimer": "Review priority only; not a legal determination."
+  },
+  "why_bank_controls_missed_or_flagged": [
+    "Declared business/purpose did not match observed transaction behavior (possible front/disguise).",
+    "Shared ownership linkage indicates fragmented entity view risk across accounts.",
+    "Documentation gaps limit confident CDD/EDD and reporting decisions."
+  ],
+  "cdd_gaps": [
+    "Source of funds / beneficial ownership not fully evidenced in transaction record."
+  ],
+  "actions_taken": [],
+  "reporting_timeline": {
+    "detected_at": "2026-12-09T22:01:07.725658+00:00",
+    "triaged_at": null,
+    "str_drafted_at": "2026-12-09T22:01:07.725662+00:00",
+    "str_filed_at": null
+  },
+  "officer_determination": null,
+  "officer_rationale": null,
+  "disclaimer": "This draft is for compliance review only. It is not a legal determination of guilt or wrongdoing."
+}

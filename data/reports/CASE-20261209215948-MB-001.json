@@ -1,0 +1,190 @@
+{
+  "case_id": "CASE-20261209215948-MB-001",
+  "entity_id": "C-GAMB-001",
+  "classification": "HIGH",
+  "score": 1.0,
+  "generated_at": "2026-12-09T21:59:48.439089+00:00",
+  "suspected_typology": "illegal_online_gambling_front / mule_pass_through",
+  "rule_ids": [
+    "AML-001",
+    "AML-002",
+    "AML-003",
+    "AML-005",
+    "AML-006",
+    "AML-007",
+    "AML-008",
+    "AML-009",
+    "AML-010"
+  ],
+  "explanation": {
+    "rule_hits": [
+      {
+        "rule_id": "AML-001",
+        "weight": 0.3,
+        "evidence": {
+          "destination": "C-GAMB-001",
+          "reason": "suspected gambling link"
+        }
+      },
+      {
+        "rule_id": "AML-002",
+        "weight": 0.2,
+        "evidence": {
+          "declared_business": "gaming",
+          "payment_purpose": "invoice"
+        }
+      },
+      {
+        "rule_id": "AML-007",
+        "weight": 0.2,
+        "evidence": {
+          "account_id": "C-GAMB-001",
+          "fan_in": 5,
+          "fan_out": 2,
+          "avg_hold_hours": 4.0,
+          "txn_count_24h": 28,
+          "round_amount_ratio": 0.571,
+          "mule_score": 0.75
+        }
+      },
+      {
+        "rule_id": "AML-010",
+        "weight": 0.2,
+        "evidence": {
+          "path": [
+            "EWALLET-STRUCT-01",
+            "C-GAMB-001",
+            "EWALLET-SHELL-01"
+          ],
+          "amount": 2900.0,
+          "duration_hours": 0.0,
+          "hops": 2
+        }
+      },
+      {
+        "rule_id": "AML-006",
+        "weight": 0.1,
+        "evidence": {
+          "missing_fields": [
+            "transaction_reference"
+          ]
+        }
+      },
+      {
+        "rule_id": "AML-005",
+        "weight": 0.15,
+        "evidence": {
+          "destination_account": "C-GAMB-001",
+          "recent_count": 10,
+          "amount": 550.0
+        }
+      },
+      {
+        "rule_id": "AML-008",
+        "weight": 0.15,
+        "evidence": {
+          "account_id": "EWALLET-STRUCT-01",
+          "threshold": 3000,
+          "txn_count": 5,
+          "aggregate": 14500.0,
+          "window_start": "2026-12-09T17:59:45.666215",
+          "window_end": "2026-12-09T21:59:45.666215",
+          "evidence": {
+            "amounts": [
+              2900.0,
+              2900.0,
+              2900.0,
+              2900.0,
+              2900.0
+            ],
+            "ids": [
+              "TX-STRUCT-04",
+              "TX-STRUCT-03",
+              "TX-STRUCT-02",
+              "TX-STRUCT-01",
+              "TX-STRUCT-00"
+            ]
+          }
+        }
+      },
+      {
+        "rule_id": "AML-009",
+        "weight": 0.15,
+        "evidence": {
+          "mismatch": true,
+          "not_in_merchant_registry": false,
+          "hit_count": 2
+        }
+      },
+      {
+        "rule_id": "AML-003",
+        "weight": 0.15,
+        "evidence": {
+          "owner_id": "OWNER-9",
+          "shared_with_suspected": true
+        }
+      }
+    ],
+    "combinations": [
+      {
+        "combination": "COMBO-MULE-STRUCT",
+        "rules": [
+          "AML-007",
+          "AML-008"
+        ],
+        "bonus": 0.2,
+        "narrative": "Mule account behaviour + structuring pattern \u2014 hallmark of coordinated laundering."
+      },
+      {
+        "combination": "COMBO-SHELL-LAYER",
+        "rules": [
+          "AML-009",
+          "AML-010"
+        ],
+        "bonus": 0.25,
+        "narrative": "Corporate-form disguise + multi-hop layering \u2014 classic shell-chain."
+      },
+      {
+        "combination": "COMBO-GAMB-MULE",
+        "rules": [
+          "AML-001",
+          "AML-007"
+        ],
+        "bonus": 0.15,
+        "narrative": "Suspected gambling exposure flowing through mule infrastructure."
+      },
+      {
+        "combination": "COMBO-STRUCT-MULE-LAYER",
+        "rules": [
+          "AML-007",
+          "AML-008",
+          "AML-010"
+        ],
+        "bonus": 0.3,
+        "narrative": "Structuring + mule + layering \u2014 mature laundering network."
+      }
+    ],
+    "summary": "Score 1.00 from 105 finding(s) (4 combination(s)).",
+    "disclaimer": "Review priority only; not a legal determination."
+  },
+  "why_bank_controls_missed_or_flagged": [
+    "Counterparty exposure to suspected gambling entity was observable but requires timely escalation.",
+    "Declared business/purpose did not match observed transaction behavior (possible front/disguise).",
+    "Shared ownership linkage indicates fragmented entity view risk across accounts.",
+    "Rapid pass-through/velocity suggests monitoring acted late relative to fund movement.",
+    "Documentation gaps limit confident CDD/EDD and reporting decisions."
+  ],
+  "cdd_gaps": [
+    "Source of funds / beneficial ownership not fully evidenced in transaction record."
+  ],
+  "actions_taken": [],
+  "reporting_timeline": {
+    "detected_at": "2026-12-09T21:59:48.439123+00:00",
+    "triaged_at": null,
+    "str_drafted_at": "2026-12-09T21:59:48.439129+00:00",
+    "str_filed_at": null
+  },
+  "officer_determination": null,
+  "officer_rationale": null,
+  "disclaimer": "This draft is for compliance review only. It is not a legal determination of guilt or wrongdoing."
+}

@@ -1,0 +1,12 @@
+factors:
+  AML-001: 0.30   # suspected gambling exposure
+  AML-002: 0.20   # merchant business purpose mismatch
+  AML-003: 0.15   # ownership / relationship linkage
+  AML-004: 0.10   # inconsistent payment description
+  AML-005: 0.15   # activity anomaly (velocity)
+  AML-006: 0.10   # incomplete documentation
+
+thresholds:
+  low: 0.30
+  medium: 0.55
+  high: 0.75

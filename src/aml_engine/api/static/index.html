@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AML Transaction Intelligence · Dashboard</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>🛡️</text></svg>" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">◈</span>
+      <span class="brand-name">AML Intelligence</span>
+      <span class="live-dot" title="Live"></span>
+    </div>
+    <div class="search-hint" id="open-cmd">
+      <kbd>⌘</kbd><kbd>K</kbd><span>Search commands…</span>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="refresh" title="Refresh">↻</button>
+      <button class="icon-btn" id="theme-toggle" title="Toggle theme">🌓</button>
+      <div class="bell" id="bell" title="Alerts">
+        🔔<span class="badge" id="alert-count">0</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="overview">Overview</button>
+    <button class="tab" data-tab="alerts">Alerts</button>
+    <button class="tab" data-tab="cases">Cases</button>
+    <button class="tab" data-tab="network">Network</button>
+  </nav>
+
+  <main>
+    <!-- OVERVIEW -->
+    <section class="tab-panel active" id="panel-overview">
+      <div class="bento">
+        <div class="card kpi">
+          <div class="kpi-label">Transactions (total)</div>
+          <div class="kpi-value" data-kpi="transactions_total">—</div>
+          <div class="kpi-delta" data-delta="transactions">—</div>
+          <svg class="spark" data-spark="counts"></svg>
+        </div>
+        <div class="card kpi">
+          <div class="kpi-label">Open Alerts</div>
+          <div class="kpi-value warn" data-kpi="alerts_open">—</div>
+          <div class="kpi-delta">REVIEW_REQUIRED</div>
+          <svg class="spark" data-spark="alerts"></svg>
+        </div>
+        <div class="card kpi">
+          <div class="kpi-label">Avg Risk Score</div>
+          <div class="kpi-value" data-kpi="avg_risk">—</div>
+          <div class="kpi-delta">weighted, deduplicated</div>
+          <svg class="spark" data-spark="amounts"></svg>
+        </div>
+        <div class="card kpi">
+          <div class="kpi-label">Open Cases</div>
+          <div class="kpi-value" data-kpi="cases_open">—</div>
+          <div class="kpi-delta">human-in-the-loop</div>
+        </div>
+        <div class="card kpi">
+          <div class="kpi-label">Untriaged Alerts</div>
+          <div class="kpi-value warn" data-kpi="alerts_untriaged">—</div>
+          <div class="kpi-delta">detection without action = gap</div>
+        </div>
+        <div class="card kpi">
+          <div class="kpi-label">High-Risk Entities</div>
+          <div class="kpi-value warn" data-kpi="high_risk_entities">—</div>
+          <div class="kpi-delta">require EDD / officer decision</div>
+        </div>
+
+        <div class="card wide">
+          <div class="card-head">
+            <h3>Transaction Trend — 30 days</h3>
+            <span class="muted" id="trend-range"></span>
+          </div>
+          <div id="chart-trend" class="chart"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Risk Distribution</h3></div>
+          <div id="chart-risk" class="chart small"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Insights</h3></div>
+          <ul class="insights" id="insights"></ul>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h3>Top Entities by Risk</h3>
+            <span class="muted">click to drill down</span>
+          </div>
+          <ul class="entity-list" id="top-entities"></ul>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Mule Heat-Map</h3><span class="muted">fan-in/out + hold time</span></div>
+          <ul class="entity-list" id="mule-list"></ul>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Structuring Events</h3><span class="muted">sub-threshold clusters</span></div>
+          <ul class="entity-list" id="struct-list"></ul>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>STR Funnel</h3><span class="muted">filing → outcome</span></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div><div class="muted">Filed</div><div class="kpi-value" id="kpi-filed">0</div></div>
+            <div><div class="muted">Prosecuted</div><div class="kpi-value" id="kpi-prosecuted">0</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>EDD Disruption</h3><span class="muted">four-eyes actions</span></div>
+          <div><div class="muted">Accounts blocked</div><div class="kpi-value warn" id="kpi-blocked">0</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALERTS -->
+    <section class="tab-panel" id="panel-alerts">
+      <div class="card">
+        <div class="card-head"><h3>Alerts Feed (live)</h3>
+          <span class="muted" id="feed-status">connecting…</span>
+        </div>
+        <ul class="alert-feed" id="alert-feed"></ul>
+      </div>
+    </section>
+
+    <!-- CASES -->
+    <section class="tab-panel" id="panel-cases">
+      <div class="card">
+        <div class="card-head"><h3>Investigation Cases</h3>
+          <input id="case-filter" placeholder="filter by entity…" class="filter"/>
+        </div>
+        <ul class="case-list" id="case-list"></ul>
+      </div>
+    </section>
+
+    <!-- NETWORK -->
+    <section class="tab-panel" id="panel-network">
+      <div class="card">
+        <div class="card-head"><h3>Fund Flow Network</h3>
+          <span class="muted">drag · scroll to zoom · click node to inspect</span>
+        </div>
+        <div id="chart-network" class="chart network"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Slide-over for entity detail -->
+  <aside id="slideover" class="slideover" aria-hidden="true">
+    <div class="slideover-inner">
+      <button class="close" id="slide-close">×</button>
+      <div id="slide-content"></div>
+    </div>
+  </aside>
+
+  <!-- Command palette -->
+  <div id="cmd-palette" class="cmd-palette" aria-hidden="true">
+    <div class="cmd-box">
+      <input id="cmd-input" placeholder="Type a command or entity…" autofocus />
+      <ul id="cmd-list"></ul>
+    </div>
+  </div>
+
+  <div id="toast-root" class="toast-root"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

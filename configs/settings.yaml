@@ -1,0 +1,24 @@
+app:
+  name: aml-transaction-intelligence
+  env: development
+  database_url: "sqlite:///./data/aml.db"
+
+detection:
+  velocity_window_hours: 24
+  velocity_amount_threshold: 5000
+  velocity_count_threshold: 10
+  purpose_business_map:
+    groceries: [groceries, retail, supermarket]
+    invoice: [e-commerce, wholesale, retail]
+    top up: [e-commerce, digital_goods, gaming]
+  required_documentation: [transaction_reference, transaction_purpose]
+
+risk:
+  weights_file: configs/risk_weights.yaml
+
+reporting:
+  output_dir: "data/reports"
+
+controls:
+  triage_sla_hours: 24
+  str_sla_hours: 48

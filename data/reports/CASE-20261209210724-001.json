@@ -1,0 +1,48 @@
+{
+  "case_id": "CASE-20261209210724-001",
+  "entity_id": "C-GAMB-001",
+  "classification": "HIGH",
+  "score": 0.75,
+  "generated_at": "2026-12-09T21:07:24.420365",
+  "explanation": {
+    "rule_hits": [
+      {
+        "rule_id": "AML-001",
+        "weight": 0.3,
+        "evidence": {
+          "destination": "C-GAMB-001",
+          "reason": "suspected gambling link"
+        }
+      },
+      {
+        "rule_id": "AML-002",
+        "weight": 0.2,
+        "evidence": {
+          "declared_business": "gaming",
+          "payment_purpose": "invoice"
+        }
+      },
+      {
+        "rule_id": "AML-006",
+        "weight": 0.1,
+        "evidence": {
+          "missing_fields": [
+            "transaction_reference"
+          ]
+        }
+      },
+      {
+        "rule_id": "AML-005",
+        "weight": 0.15,
+        "evidence": {
+          "destination_account": "C-GAMB-001",
+          "recent_count": 10,
+          "amount": 550.0
+        }
+      }
+    ],
+    "summary": "Score 0.75 from 24 finding(s).",
+    "disclaimer": "Review priority only; not a legal determination."
+  },
+  "disclaimer": "This draft is for compliance review only. It is not a legal determination of guilt."
+}

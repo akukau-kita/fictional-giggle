@@ -1,0 +1,43 @@
+rules:
+  AML-001:
+    enabled: true
+    description: "E-wallet to suspected gambling-linked company"
+    typology: "illegal_online_gambling_front"
+    control_objective: "detect destination exposure to suspected gambling entities"
+    failure_mode_addressed: "blind spot to counterparty risk"
+    regulatory_obligation: "monitor / EDD / STR on suspicion"
+  AML-002:
+    enabled: true
+    description: "E-commerce merchant business purpose mismatch"
+    typology: "disguised_business_activity"
+    control_objective: "detect declared-vs-observed business mismatch"
+    failure_mode_addressed: "front company disguising gambling-linked flows"
+    regulatory_obligation: "CDD / ongoing monitoring"
+  AML-003:
+    enabled: true
+    description: "Shared ownership with suspected entity"
+    typology: "ownership_concealment"
+    control_objective: "surface hidden related-party linkage"
+    failure_mode_addressed: "siloed entity view"
+    regulatory_obligation: "beneficial ownership / EDD"
+  AML-004:
+    enabled: true
+    description: "Inconsistent payment description vs. business"
+    typology: "misrepresented_purpose"
+    control_objective: "detect narrative mismatch"
+    failure_mode_addressed: "weak purpose validation"
+    regulatory_obligation: "ongoing monitoring"
+  AML-005:
+    enabled: true
+    description: "Unusual transaction velocity"
+    typology: "rapid_pass_through"
+    control_objective: "detect structuring/pass-through behavior"
+    failure_mode_addressed: "static threshold evasion / delayed review"
+    regulatory_obligation: "real-time or near-real-time monitoring"
+  AML-006:
+    enabled: true
+    description: "Incomplete supporting documentation"
+    typology: "documentation_gap"
+    control_objective: "ensure evidence for review"
+    failure_mode_addressed: "inability to support decision/STR"
+    regulatory_obligation: "recordkeeping / CDD"
